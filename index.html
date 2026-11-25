@@ -346,6 +346,188 @@
   </footer>
 
   <script src="script.js"></script>
-      
+      <!-- === شروع ویجت و پیشنهاد بالای صفحه رادار آذرخش === -->
+<style>
+  /* دکمه متعادل و درخشان ورود به رادار آذرخش */
+  .az-radar-launcher {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: Tahoma, "Vazirmatn", sans-serif;
+    font-size: 13.5px;
+    font-weight: bold;
+    color: #f0f9ff;
+    background: linear-gradient(135deg, rgba(13, 22, 54, 0.95), rgba(37, 29, 84, 0.95));
+    border: 1px solid rgba(125, 211, 252, 0.6);
+    box-shadow:
+      0 0 18px rgba(56, 189, 248, 0.42),
+      0 10px 26px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .az-radar-launcher:hover {
+    transform: translateY(-3px);
+    border-color: #7dd3fc;
+    box-shadow:
+      0 0 26px rgba(56, 189, 248, 0.72),
+      0 0 42px rgba(129, 140, 248, 0.45);
+  }
+
+  .az-radar-planet {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    background: radial-gradient(circle at 30% 30%, rgba(125, 211, 252, 0.4), rgba(99, 102, 241, 0.25));
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+    animation: azPlanetGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes azPlanetGlow {
+    0%, 100% { box-shadow: 0 0 10px rgba(56, 189, 248, 0.65); }
+    50% { box-shadow: 0 0 18px rgba(56, 189, 248, 1), 0 0 28px rgba(129, 140, 248, 0.7); }
+  }
+
+  /* بنر پیشنهادی بالای صفحه (هر ۲ دقیقه یک بار) */
+  .az-top-toast {
+    position: fixed;
+    top: -110px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    width: calc(100% - 32px);
+    max-width: 520px;
+    background: linear-gradient(135deg, rgba(12, 20, 48, 0.96), rgba(24, 21, 64, 0.96));
+    border: 1px solid rgba(125, 211, 252, 0.55);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    direction: rtl;
+    font-family: Tahoma, "Vazirmatn", sans-serif;
+    color: #eef4ff;
+    box-shadow:
+      0 0 24px rgba(56, 189, 248, 0.35),
+      0 14px 34px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  }
+
+  .az-top-toast.show {
+    top: 18px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .az-toast-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .az-toast-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .az-toast-go {
+    text-decoration: none;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: #050816;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    transition: filter 0.2s ease;
+  }
+
+  .az-toast-go:hover {
+    filter: brightness(1.1);
+  }
+
+  .az-toast-close {
+    background: transparent;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #94a3b8;
+    border-radius: 9px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .az-toast-close:hover {
+    color: #fff;
+    border-color: #7dd3fc;
+  }
+</style>
+
+<a
+  class="az-radar-launcher"
+  href="https://arriiyadelshad8-droid.github.io/AzarakhshRadarAi/"
+  aria-label="گفت‌وگو با رادار آذرخش"
+>
+  <span class="az-radar-planet">🪐</span>
+  <span>گفت‌وگو با رادار آذرخش</span>
+</a>
+
+<div class="az-top-toast" id="azRadarToast" role="status">
+  <div class="az-toast-info">
+    <span style="font-size: 20px;">🪐</span>
+    <span>سوالی درباره داستان یا جزئیات کتاب داری؟ <strong>با رادار آذرخش چت کن!</strong></span>
+  </div>
+  <div class="az-toast-actions">
+    <a class="az-toast-go" href="https://arriiyadelshad8-droid.github.io/AzarakhshRadarAi/">شروع چت</a>
+    <button class="az-toast-close" type="button" onclick="hideAzRadarToast()" title="بستن">×</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const toast = document.getElementById("azRadarToast");
+    let hideTimer = null;
+
+    window.hideAzRadarToast = function () {
+      if (!toast) return;
+      toast.classList.remove("show");
+      if (hideTimer) clearTimeout(hideTimer);
+    };
+
+    function showAzRadarToast() {
+      if (!toast) return;
+      toast.classList.add("show");
+      if (hideTimer) clearTimeout(hideTimer);
+      // پس از ۱۴ ثانیه به نرمی جمع می‌شود تا صفحه شلوغ نماند
+      hideTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 14000);
+    }
+
+    // نمایش اولیه بعد از ۸ ثانیه و سپس هر ۲ دقیقه (۱۲۰۰۰۰ میلی‌ثانیه) یک‌بار
+    setTimeout(showAzRadarToast, 8000);
+    setInterval(showAzRadarToast, 120000);
+  })();
+</script>
+<!-- === پایان ویجت رادار آذرخش === -->
+
 </body>
 </html>
