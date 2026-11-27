@@ -261,6 +261,32 @@ h1, h2, h3, h4, h5, h6 p {
     text-shadow: 0 0 10px #00d4ff !important;
 }
 
+/* لایه نمایش اولیه قبل از باز شدن کامل سایت */
+.splash-screen {
+  position: fixed;
+  inset: 0; /* معادل top:0; right:0; bottom:0; left:0 */
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0b1120; /* رنگ هماهنگ با فضای تیره دور تصویر */
+  overflow: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.splash-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* کل صفحه را پر می‌کند (عمودی و افقی) */
+  object-position: center; /* سوژه وسط قاب می‌ماند تا در کراپ بریده نشود */
+}
+
+/* وقتی سایت آماده شد، این کلاس را با JS به .splash-screen بده */
+.splash-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 
 
 
