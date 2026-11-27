@@ -494,44 +494,7 @@
   <span>گفت‌وگو با رادار آذرخش</span>
 </a>
 
-<div class="az-top-toast" id="azRadarToast" role="status">
-  <div class="az-toast-info">
-    <span style="font-size: 20px;">🪐</span>
-    <span>سوالی درباره داستان یا جزئیات کتاب داری؟ <strong>با رادار آذرخش چت کن!</strong></span>
-  </div>
-  <div class="az-toast-actions">
-    <a class="az-toast-go" href="https://arriiyadelshad8-droid.github.io/AzarakhshRadarai/">شروع چت</a>
-    <button class="az-toast-close" type="button" onclick="hideAzRadarToast()" title="بستن">×</button>
-  </div>
-</div>
 
-<script>
-  (function () {
-    const toast = document.getElementById("azRadarToast");
-    let hideTimer = null;
-
-    window.hideAzRadarToast = function () {
-      if (!toast) return;
-      toast.classList.remove("show");
-      if (hideTimer) clearTimeout(hideTimer);
-    };
-
-    function showAzRadarToast() {
-      if (!toast) return;
-      toast.classList.add("show");
-      if (hideTimer) clearTimeout(hideTimer);
-      // پس از ۱۴ ثانیه به نرمی جمع می‌شود تا صفحه شلوغ نماند
-      hideTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 14000);
-    }
-
-    // نمایش اولیه بعد از ۸ ثانیه و سپس هر ۲ دقیقه (۱۲۰۰۰۰ میلی‌ثانیه) یک‌بار
-    setTimeout(showAzRadarToast, 8000);
-    setInterval(showAzRadarToast, 120000);
-  })();
-</script>
-<!-- === پایان ویجت رادار آذرخش === -->
 <script>
   window.addEventListener("load", () => {
     const splash = document.getElementById("splash");
