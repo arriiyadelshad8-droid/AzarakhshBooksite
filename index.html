@@ -11,6 +11,10 @@
 </head>
       
 <body>
+      <div id="splash" class="splash-screen">
+  <img src="splash-azarakhsh.jpg" alt="آذرخش بوک‌سایت" />
+</div>
+
   <header class="header">
     <h1 class="magic-text">کتاب آذرخش</h1>
     <p>نسخهٔ آنلاین کتاب نوشته‌شده و کد نویسی شده توسط آریا دلشاد💻
@@ -528,6 +532,12 @@
   })();
 </script>
 <!-- === پایان ویجت رادار آذرخش === -->
+<script>
+  window.addEventListener("load", () => {
+    const splash = document.getElementById("splash");
+    if (splash) splash.classList.add("is-hidden");
+  });
+</script>
 
 </body>
 </html>
