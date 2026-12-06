@@ -685,6 +685,193 @@
     if (splash) splash.classList.add("is-hidden");
   });
 </script>
+<style>
+/* اصلاح فاصله از چپ و زوم و فاصله‌های زیاد */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  zoom: 1 !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+  box-sizing: border-box !important;
+}
 
+.header {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 20px 12px !important;
+  box-sizing: border-box !important;
+}
+
+.az-card {
+  margin: 12px auto !important;
+  max-width: 94% !important;
+  width: 94% !important;
+}
+
+.space-showcase {
+  width: 100% !important;
+  margin: 8px auto !important;
+  min-height: auto !important;
+  padding: 8px 0 !important;
+  box-sizing: border-box !important;
+}
+
+#mainContainer {
+  margin: 8px auto !important;
+  max-width: 94% !important;
+  width: 94% !important;
+}
+
+/* دکمه پیشنهاد فول‌اسکرین - تم کهکشانی */
+#fs-suggest {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(145deg, rgba(16,5,31,0.95), rgba(37,16,68,0.95));
+  border: 2px solid #a855f7;
+  border-radius: 20px;
+  padding: 14px 18px 10px;
+  box-shadow: 0 0 25px #8b5cf6aa, 0 0 50px #6e47ff66;
+  backdrop-filter: blur(8px);
+  animation: fs-glow 3s ease-in-out infinite;
+}
+
+@keyframes fs-glow {
+  0%, 100% { box-shadow: 0 0 20px #8b5cf6aa; }
+  50% { box-shadow: 0 0 35px #c084fc, 0 0 60px #a855f788; }
+}
+
+#fs-suggest-btn {
+  background: linear-gradient(120deg, #581c87, #7e22ce, #3b0764);
+  color: #fff;
+  border: 1px solid #c084fc;
+  border-radius: 14px;
+  padding: 16px 28px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 16px #a855f766;
+  font-family: Tahoma, sans-serif;
+  min-width: 220px;
+}
+
+#fs-suggest-btn:hover {
+  box-shadow: 0 0 28px #c084fcaa;
+}
+
+#fs-short-text {
+  color: #e9d5ff;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 2px;
+  font-family: Tahoma, sans-serif;
+}
+
+#fs-close {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: 1px solid #a855f7;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 0 10px #8b5cf6;
+}
+
+/* دکمه خروج از فول‌اسکرین */
+#fs-exit {
+  display: none;
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 99999;
+  background: linear-gradient(135deg, #10051f, #251044);
+  color: #fff;
+  border: 2px solid #a855f7;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #8b5cf6aa;
+  align-items: center;
+  justify-content: center;
+}
+</style>
+
+<div id="fs-suggest">
+  <button id="fs-close" title="بستن">×</button>
+  <button id="fs-suggest-btn">صفحه فول اسکرین شود؟</button>
+  <div id="fs-short-text">فول اسکرین</div>
+</div>
+
+<button id="fs-exit" title="خروج از فول‌اسکرین">✕</button>
+
+<script>
+(function() {
+  const suggest = document.getElementById('fs-suggest');
+  const suggestBtn = document.getElementById('fs-suggest-btn');
+  const closeBtn = document.getElementById('fs-close');
+  const exitBtn = document.getElementById('fs-exit');
+
+  // بستن پیشنهاد
+  closeBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    suggest.style.display = 'none';
+  });
+
+  // ورود به فول‌اسکرین
+  suggestBtn.addEventListener('click', function() {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) {
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) {
+      elem.msRequestFullscreen();
+    }
+    suggest.style.display = 'none';
+  });
+
+  // خروج از فول‌اسکرین
+  exitBtn.addEventListener('click', function() {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) {
+      document.msExitFullscreen();
+    }
+  });
+
+  // نمایش/مخفی کردن دکمه خروج بر اساس وضعیت فول‌اسکرین
+  function onFullscreenChange() {
+    const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+    exitBtn.style.display = isFs ? 'flex' : 'none';
+  }
+
+  document.addEventListener('fullscreenchange', onFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+  document.addEventListener('msfullscreenchange', onFullscreenChange);
+})();
+</script>
+      
 </body>
 </html>
