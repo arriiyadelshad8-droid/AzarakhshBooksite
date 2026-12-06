@@ -31,54 +31,31 @@
     color: white;
     border: 1px solid #a855f7;
     border-radius: 20px;
-    background:
-      radial-gradient(circle at 15% 20%, #ffffff 1px, transparent 2px),
-      radial-gradient(circle at 80% 30%, #c084fc 1px, transparent 2px),
-      radial-gradient(circle at 60% 85%, #ffffff 1px, transparent 2px),
-      linear-gradient(145deg, #10051f, #251044, #090414);
+    background: linear-gradient(145deg, #10051f, #251044, #090414);
     box-shadow: 0 0 24px #8b5cf666;
     font-family: sans-serif;
   }
 
-  .az-input {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 14px;
-    color: white;
-    background: #160c25;
-    border: 1px solid #8b5cf6;
-    border-radius: 10px;
-    outline: none;
-    text-align: left;
-    direction: ltr;
-  }
-
   .az-copy-button {
     width: 100%;
-    padding: 14px;
+    padding: 16px;
     color: white;
     cursor: pointer;
     border: 1px solid #c084fc;
     border-radius: 14px;
     background: linear-gradient(120deg, #581c87, #7e22ce, #3b0764);
     box-shadow: 0 0 16px #a855f766;
-    transition: transform 0.2s, box-shadow 0.2s;
   }
 
-  .az-copy-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 24px #c084fcaa;
-  }
-
-  .az-link-preview {
+  .az-link {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    direction: ltr;
     overflow-wrap: anywhere;
     font-size: 14px;
   }
 
-  .az-copy-label {
+  .az-label {
     display: block;
     font-size: 17px;
     font-weight: bold;
@@ -99,70 +76,33 @@
     min-height: 20px;
     margin: 10px 0 0;
     color: #e9d5ff;
-    font-size: 14px;
   }
 </style>
 
 <div class="az-card">
-  <input
-    class="az-input"
-    id="azLinkInput"
-    type="text"
-    placeholder="https://arriiyadelshad8-droid.github.io/AzarakhshBooksite/"
-  >
-
   <button class="az-copy-button" id="azCopyButton" type="button">
-    <span class="az-link-preview" id="azLinkPreview">لینک سایت اینجا نمایش داده می‌شود</span>
-    <span class="az-copy-label">کپی لینک آذرخش</span>
+    <span class="az-link">https://example.com</span>
+    <span class="az-label">کپی لینک آذرخش</span>
   </button>
-
   <p class="az-message" id="azCopyMessage"></p>
 </div>
 
 <script>
-  const azInput = document.getElementById("azLinkInput");
-  const azPreview = document.getElementById("azLinkPreview");
+  const azLink = "https://arriiyadelshad8-droid.github.io/AzarakhshBooksite/"; // لینک خودت را اینجا بگذار
   const azMessage = document.getElementById("azCopyMessage");
-
-  function azGetValidUrl(value) {
-    let address = value.trim();
-
-    if (!/^https?:\/\//i.test(address)) {
-      address = "https://" + address;
-    }
-
-    const url = new URL(address);
-
-    if (url.protocol !== "http:" && url.protocol !== "https:") {
-      throw new Error("لطفاً یک لینک معتبر وارد کن.");
-    }
-
-    return url.href;
-  }
-
-  azInput.addEventListener("input", () => {
-    azPreview.textContent = azInput.value.trim() || "لینک سایت اینجا نمایش داده می‌شود";
-    azMessage.textContent = "";
-  });
 
   document.getElementById("azCopyButton").addEventListener("click", async () => {
     try {
-      const link = azGetValidUrl(azInput.value);
-
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(link);
-      } else {
-        const temporaryInput = document.createElement("textarea");
-        temporaryInput.value = link;
-        document.body.appendChild(temporaryInput);
-        temporaryInput.select();
-        document.execCommand("copy");
-        temporaryInput.remove();
-      }
-
+      await navigator.clipboard.writeText(azLink);
       azMessage.textContent = "لینک کپی شد! ✨";
     } catch {
-      azMessage.textContent = "لطفاً یک لینک معتبر وارد کن.";
+      const temp = document.createElement("textarea");
+      temp.value = azLink;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      temp.remove();
+      azMessage.textContent = "لینک کپی شد! ✨";
     }
   });
 </script>
@@ -530,36 +470,12 @@
 
         </article>
 <style>
-  .az-visit-box {
-    direction: rtl;
-    max-width: 440px;
-    margin: 24px auto;
-    padding: 22px;
-    text-align: center;
-    border: 1px solid #a855f7;
-    border-radius: 20px;
-    background: linear-gradient(145deg, #10051f, #251044, #090414);
-    box-shadow: 0 0 24px #8b5cf666;
-    font-family: sans-serif;
-  }
-
-  .az-visit-input {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 14px;
-    color: white;
-    background: #160c25;
-    border: 1px solid #8b5cf6;
-    border-radius: 10px;
-    outline: none;
-    text-align: left;
-    direction: ltr;
-  }
-
   .az-visit-button {
+    display: block;
+    max-width: 440px;
     width: 100%;
-    padding: 14px;
+    margin: 24px auto;
+    padding: 16px;
     color: white;
     font-size: 16px;
     font-weight: bold;
@@ -568,61 +484,25 @@
     border-radius: 14px;
     background: linear-gradient(90deg, #581c87, #a855f7, #581c87);
     box-shadow: 0 0 16px #a855f766;
-    transition: transform 0.2s, box-shadow 0.2s;
   }
 
   .az-visit-button:hover {
-    transform: translateY(-2px);
     box-shadow: 0 0 24px #c084fcaa;
-  }
-
-  .az-visit-message {
-    min-height: 20px;
-    margin: 10px 0 0;
-    color: #e9d5ff;
-    font-size: 14px;
   }
 </style>
 
-<div class="az-visit-box">
-  <input
-    class="az-visit-input"
-    id="azOtherSiteInput"
-    type="text"
-    placeholder="https://arriiyadelshad8-droid.github.io.AF/"
-  >
-
-  <button class="az-visit-button" id="azVisitButton" type="button">
-    سایت دیگری برای امتحان کردن
-  </button>
-
-  <p class="az-visit-message" id="azVisitMessage"></p>
-</div>
+<button class="az-visit-button" id="azVisitButton" type="button">
+  سایت دیگری برای امتحان کردن
+</button>
 
 <script>
+  const otherSiteLink = "https://arriiyadelshad8-droid.github.io/AF/"; // لینک سایت دیگر را اینجا بگذار
+
   document.getElementById("azVisitButton").addEventListener("click", () => {
-    const input = document.getElementById("azOtherSiteInput");
-    const message = document.getElementById("azVisitMessage");
-
-    try {
-      let address = input.value.trim();
-
-      if (!/^https?:\/\//i.test(address)) {
-        address = "https://" + address;
-      }
-
-      const url = new URL(address);
-
-      if (url.protocol !== "http:" && url.protocol !== "https:") {
-        throw new Error();
-      }
-
-      window.location.href = url.href;
-    } catch {
-      message.textContent = "لطفاً یک لینک معتبر وارد کن.";
-    }
+    window.location.href = otherSiteLink;
   });
 </script>
+              
     </section>
   </main>
   <button id="heartBtn" style="font-size:60px; border:none; background:none; color:white; cursor:pointer;">
@@ -650,7 +530,7 @@
   <footer class="footer">
     <p> راه ارتباط از طریق:(ایتا،سروش،بله،روبیکا با شماره 09192403103)</p>
 
-      <button class="custom-btn">V 5.0.3</button>
+      <button class="custom-btn">V 5.1.6</button>
   </footer>
 
   <script src="script.js"></script>
