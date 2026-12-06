@@ -21,7 +21,7 @@
     https://arriiyadelshad8-droid.github.io/AzarakhshBooksite/
     </p>
   </header>
-      html
+ 
 <section class="space-showcase">
   <div class="space-frame">
     <img src="Picture.jpg" alt="تصویر من در قاب فضایی">
@@ -39,7 +39,8 @@
     overflow: hidden;
     position: relative;
     border-radius: 28px;
-   
+    background: transparent;
+  }
 
   .space-frame {
     width: min(78vw, 430px);
@@ -53,7 +54,7 @@
       0 0 18px #8a7dff99,
       0 0 55px #6e47ff66,
       inset 0 0 18px #a9b8ff44;
-    animation: gentle-float 4s ease-in-out infinite;
+    animation: gentle-float 5s ease-in-out infinite;
   }
 
   .space-frame::before {
@@ -75,13 +76,17 @@
 
   @keyframes gentle-float {
     0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-12px); }
+    50%      { transform: translateY(-4px); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .space-frame { animation: none; }
+    .space-frame {
+      animation: none;
+    }
   }
 </style>
+
+
   <audio controls loop src="audio.mp3"></audio>
 
       <!-- شروع قاب فضایی -->
